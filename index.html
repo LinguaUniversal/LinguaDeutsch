@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lingua · Deutsch · 1. stupeň ZŠ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="logo.png">
+<style>
+:root{
+  --bg: #fefce8;
+  --surface: #ffffff;
+  --ink: #1f2937;
+  --ink-soft: #4b5563;
+  --ink-muted: #9ca3af;
+  --line: #e5e7eb;
+  --line-soft: #f3f4f6;
+
+  --accent: #32a0d2;
+
+  /* Barvy pro třídy - od žluté (mladší) k tmavé (starší) */
+  --c1: #f59e0b;   /* 1. třída - žlutá */
+  --c1-bg: #fef3c7;
+  --c1-border: #fde68a;
+
+  --c2: #10b981;   /* 2. třída - zelená */
+  --c2-bg: #d1fae5;
+  --c2-border: #a7f3d0;
+
+  --c3: #3b82f6;   /* 3. třída - modrá */
+  --c3-bg: #dbeafe;
+  --c3-border: #bfdbfe;
+
+  --c4: #8b5cf6;   /* 4. třída - fialová */
+  --c4-bg: #ede9fe;
+  --c4-border: #ddd6fe;
+
+  --c5: #1e293b;   /* 5. třída - tmavá */
+  --c5-bg: #f1f5f9;
+  --c5-border: #cbd5e1;
+
+  --serif: 'Lora', Georgia, serif;
+  --sans: 'Fredoka', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --r: 12px;
+  --rl: 20px;
+  --shadow: 0 4px 16px rgba(15,23,42,.06), 0 1px 3px rgba(15,23,42,.04);
+  --shadow-lg: 0 12px 40px rgba(15,23,42,.08), 0 2px 8px rgba(15,23,42,.04);
+}
+
+*{box-sizing:border-box;margin:0;padding:0;}
+html{font-size:16px;}
+body{
+  font-family: var(--sans);
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+  font-weight: 400;
+}
+
+.topbar{
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(12px);
+  background: rgba(255,255,255,.92);
+}
+.topbar-inner{
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: .9rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.brand-mark{
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  text-decoration: none;
+  color: var(--ink);
+}
+.brand-logo{
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+.brand-text{
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+.brand-name{
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: -.01em;
+}
+.brand-sub{
+  font-size: .72rem;
+  color: var(--ink-muted);
+  font-weight: 500;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.topbar-spacer{flex:1;}
+.topbar-link{
+  font-size: .85rem;
+  font-weight: 500;
+  color: var(--ink-soft);
+  text-decoration: none;
+  padding: .5rem .85rem;
+  border-radius: 8px;
+}
+.topbar-link:hover{ background: var(--line-soft); color: var(--ink); }
+
+.app{
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 1.5rem 5rem;
+}
+
+/* Hero */
+.hero{
+  text-align: center;
+  padding: 4rem 1rem 3rem;
+}
+.hero-logo{
+  width: 110px;
+  height: 142px;
+  object-fit: contain;
+  margin-bottom: 1.2rem;
+  filter: drop-shadow(0 8px 24px rgba(245, 158, 11, .15));
+}
+.hero-eyebrow{
+  display: inline-block;
+  font-size: .72rem;
+  text-transform: uppercase;
+  letter-spacing: .22em;
+  color: var(--c1);
+  font-weight: 600;
+  margin-bottom: 1.2rem;
+  padding: .4rem 1rem;
+  background: var(--c1-bg);
+  border-radius: 99px;
+  border: 1px solid var(--c1-border);
+}
+.hero-title{
+  font-family: var(--serif);
+  font-size: 2.8rem;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -.02em;
+  margin-bottom: 1rem;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.hero-title em{
+  font-style: italic;
+  color: var(--c1);
+  font-weight: 500;
+}
+.hero-desc{
+  font-size: 1.05rem;
+  color: var(--ink-soft);
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.65;
+}
+
+/* Sekce: výběr třídy */
+.section-title{
+  font-family: var(--serif);
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: .35rem;
+  text-align: center;
+  margin-top: 2rem;
+}
+.section-desc{
+  text-align: center;
+  color: var(--ink-soft);
+  margin-bottom: 2rem;
+  font-size: .95rem;
+}
+
+/* Karty tříd */
+.tridy-grid{
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+.trida-card{
+  display: block;
+  background: var(--surface);
+  border: 2px solid var(--line);
+  border-radius: var(--rl);
+  padding: 1.5rem 1.2rem;
+  text-decoration: none;
+  color: inherit;
+  transition: all .2s ease;
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+}
+.trida-card::before{
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  right: 0;
+  height: 4px;
+  background: currentColor;
+  opacity: 0;
+  transition: opacity .2s;
+}
+.trida-card:hover{
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
+}
+.trida-card:hover::before{ opacity: 1; }
+
+.t1{ color: var(--c1); }
+.t1:hover{ border-color: var(--c1-border); background: var(--c1-bg); }
+.t2{ color: var(--c2); }
+.t2:hover{ border-color: var(--c2-border); background: var(--c2-bg); }
+.t3{ color: var(--c3); }
+.t3:hover{ border-color: var(--c3-border); background: var(--c3-bg); }
+.t4{ color: var(--c4); }
+.t4:hover{ border-color: var(--c4-border); background: var(--c4-bg); }
+.t5{ color: var(--c5); }
+.t5:hover{ border-color: var(--c5-border); background: var(--c5-bg); }
+
+.trida-icon{
+  font-size: 3rem;
+  display: block;
+  margin-bottom: .6rem;
+  line-height: 1;
+}
+.trida-num{
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 2rem;
+  font-weight: 600;
+  color: currentColor;
+  line-height: 1;
+  margin-bottom: .25rem;
+}
+.trida-title{
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: .35rem;
+}
+.trida-desc{
+  font-size: .8rem;
+  color: var(--ink-soft);
+  line-height: 1.4;
+  margin-bottom: 1rem;
+}
+.trida-meta{
+  font-size: .78rem;
+  color: var(--ink-muted);
+  padding-top: .8rem;
+  border-top: 1px solid var(--line-soft);
+}
+.trida-meta .count{
+  font-family: var(--serif);
+  font-weight: 600;
+  color: var(--ink);
+  font-size: .92rem;
+}
+
+/* Soon */
+.trida-card.soon{
+  opacity: .55;
+  cursor: not-allowed;
+  background: #f8f7f3;
+}
+.trida-card.soon:hover{ transform: none; box-shadow: none; }
+.trida-card.soon::before{ display: none; }
+.trida-card.soon .trida-meta::after{
+  content: 'Brzy';
+  font-size: .68rem;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  color: var(--ink-muted);
+  font-weight: 600;
+  background: var(--line-soft);
+  padding: .15rem .55rem;
+  border-radius: 99px;
+  margin-left: .5rem;
+}
+
+.status-pill{
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+  font-size: .65rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  padding: .2rem .55rem;
+  border-radius: 99px;
+  margin-bottom: .5rem;
+}
+.status-pill.ready{
+  background: var(--c1-bg);
+  color: var(--c1);
+}
+.status-pill.ready::before{
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* Info bloky */
+.info-blocks{
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1rem;
+  margin-top: 3rem;
+}
+.info-block{
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--rl);
+  padding: 1.5rem;
+}
+.info-block-icon{
+  font-size: 2rem;
+  margin-bottom: .5rem;
+  display: block;
+}
+.info-block-title{
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin-bottom: .4rem;
+}
+.info-block-desc{
+  font-size: .9rem;
+  color: var(--ink-soft);
+  line-height: 1.55;
+}
+
+/* Footer */
+.footer{
+  margin-top: 5rem;
+  padding-top: 2.5rem;
+  border-top: 1px solid var(--line);
+  text-align: center;
+  font-size: .85rem;
+  color: var(--ink-muted);
+  line-height: 1.7;
+}
+.footer-logo{
+  width: 36px;
+  height: 47px;
+  object-fit: contain;
+  margin-bottom: .8rem;
+  opacity: .5;
+}
+.footer b{ color: var(--ink-soft); font-weight: 600; }
+
+/* Mobile */
+@media (max-width: 600px){
+  .app{ padding: 0 1rem 4rem; }
+  .topbar-inner{ padding: .7rem 1rem; }
+  .topbar-link{ display: none; }
+  .hero{ padding: 2.5rem .5rem 2rem; }
+  .hero-logo{ width: 80px; height: 103px; margin-bottom: 1rem; }
+  .hero-title{ font-size: 1.9rem; }
+  .hero-desc{ font-size: .95rem; }
+  .trida-icon{ font-size: 2.5rem; }
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <a href="index.html" class="brand-mark">
+      <img class="brand-logo" src="logo.png" alt="Lingua Universal">
+      <div class="brand-text">
+        <span class="brand-name">Lingua · Deutsch</span>
+        <span class="brand-sub">Pro 1. stupeň ZŠ</span>
+      </div>
+    </a>
+    <div class="topbar-spacer"></div>
+    <a href="https://www.zslingua.cz" class="topbar-link" target="_blank" rel="noopener">zslingua.cz ↗</a>
+  </div>
+</div>
+
+<main class="app">
+
+  <section class="hero">
+    <img class="hero-logo" src="logo.png" alt="Lingua Universal">
+    <div class="hero-eyebrow">ZŠ Lingua Universal · 1.–5. ročník</div>
+    <h1 class="hero-title">Učíme se <em>německy</em><br>hravou formou</h1>
+    <p class="hero-desc">Slovíčka, fráze a hry pro každou třídu. Pro nejmladší pouze poslechem a obrázky, od 3. třídy přibývá psaní a postupně i gramatika.</p>
+  </section>
+
+  <h2 class="section-title">Vyber si třídu</h2>
+  <p class="section-desc">Klikni na svou třídu a začni se učit</p>
+
+  <div class="tridy-grid">
+
+    <a href="1trida.html" class="trida-card t1">
+      <span class="trida-icon">🌱</span>
+      <div class="trida-num">1.</div>
+      <div class="trida-title">První třída</div>
+      <div class="trida-desc">Zauberbuch Starter — slovíčka a fráze, vše s obrázkem a poslechem</div>
+      <div class="trida-meta">
+        <span class="status-pill ready">Hotovo</span><br>
+        <span class="count">8</span> lekcí · <span class="count">81</span> slov
+      </div>
+    </a>
+
+    <div class="trida-card t2 soon">
+      <span class="trida-icon">🌿</span>
+      <div class="trida-num">2.</div>
+      <div class="trida-title">Druhá třída</div>
+      <div class="trida-desc">Zauberbuch 1 — rozšíření slovní zásoby, začínáme číst</div>
+      <div class="trida-meta">
+        <span>cca <span class="count">120</span> slov</span>
+      </div>
+    </div>
+
+    <div class="trida-card t3 soon">
+      <span class="trida-icon">🌳</span>
+      <div class="trida-num">3.</div>
+      <div class="trida-title">Třetí třída</div>
+      <div class="trida-desc">Píšeme, doplňujeme. První gramatika přes vzory (bez teorie)</div>
+      <div class="trida-meta">
+        <span>cca <span class="count">150</span> slov</span>
+      </div>
+    </div>
+
+    <div class="trida-card t4 soon">
+      <span class="trida-icon">🌲</span>
+      <div class="trida-num">4.</div>
+      <div class="trida-title">Čtvrtá třída</div>
+      <div class="trida-desc">Gramatika s teorií — členy, časování, věta</div>
+      <div class="trida-meta">
+        <span>cca <span class="count">200</span> slov</span>
+      </div>
+    </div>
+
+    <div class="trida-card t5 soon">
+      <span class="trida-icon">🌴</span>
+      <div class="trida-num">5.</div>
+      <div class="trida-title">Pátá třída</div>
+      <div class="trida-desc">Pokročilé — větné struktury, konverzace, příprava na 2. stupeň</div>
+      <div class="trida-meta">
+        <span>cca <span class="count">250</span> slov</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="info-blocks">
+    <div class="info-block">
+      <span class="info-block-icon">🎴</span>
+      <div class="info-block-title">Kartičky</div>
+      <div class="info-block-desc">Slovo, obrázek a poslech. Pro 1.-2. třídu vše přes audio — i bez čtení.</div>
+    </div>
+    <div class="info-block">
+      <span class="info-block-icon">🧩</span>
+      <div class="info-block-title">Hry</div>
+      <div class="info-block-desc">Pexeso a přiřazovačka. Hraj a uč se zároveň.</div>
+    </div>
+    <div class="info-block">
+      <span class="info-block-icon">🔊</span>
+      <div class="info-block-title">Poslech</div>
+      <div class="info-block-desc">Každé slovo si můžeš poslechnout. Stačí kliknout.</div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <img class="footer-logo" src="logo.png" alt="Lingua Universal">
+    <div><b>ZŠ a MŠ Lingua Universal</b></div>
+    <div>Sovova 480/2, 412 01 Litoměřice</div>
+    <div style="margin-top:.5rem">
+      <a href="https://www.zslingua.cz" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:none">zslingua.cz</a>
+      <span style="margin:0 .4rem">·</span>
+      <span>Pro 1. stupeň · momentálně dostupná <b style="color:var(--ink-soft)">1. třída</b></span>
+    </div>
+  </footer>
+
+</main>
+
+</body>
+</html>

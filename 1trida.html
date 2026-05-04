@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Deutsch · 1. třída · Lingua</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="logo.png">
+<style>
+:root{
+  --bg: #fffbeb;
+  --surface: #ffffff;
+  --ink: #1f2937;
+  --ink-soft: #4b5563;
+  --ink-muted: #9ca3af;
+  --line: #fde68a;
+
+  /* Hlavní žlutá - 1. třída */
+  --primary: #f59e0b;       /* tmavá oranžovo-žlutá */
+  --primary-light: #fef3c7;
+  --primary-dark: #d97706;
+
+  /* Akcenty */
+  --pink: #ec4899;
+  --blue: #3b82f6;
+  --green: #10b981;
+  --purple: #8b5cf6;
+  --red: #ef4444;
+  --teal: #14b8a6;
+  --orange: #f97316;
+
+  --ok: #10b981;
+  --err: #ef4444;
+
+  --font: 'Fredoka', -apple-system, BlinkMacSystemFont, sans-serif;
+  --r: 16px;
+  --rl: 24px;
+  --shadow: 0 4px 12px rgba(245, 158, 11, .15);
+  --shadow-lg: 0 12px 32px rgba(245, 158, 11, .2);
+}
+
+*{box-sizing:border-box;margin:0;padding:0;}
+html{font-size:18px;}
+body{
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+  font-weight: 500;
+}
+
+/* Topbar */
+.topbar{
+  background: var(--surface);
+  border-bottom: 3px solid var(--primary);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.topbar-inner{
+  max-width: 900px;
+  margin: 0 auto;
+  padding: .8rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.brand-mark{
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+  text-decoration: none;
+  color: var(--ink);
+}
+.brand-logo{
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+.brand-text{
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+.brand-name{
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+.brand-sub{
+  font-size: .8rem;
+  color: var(--primary-dark);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+.topbar-spacer{flex:1;}
+.topbar-class{
+  background: var(--primary);
+  color: white;
+  font-weight: 700;
+  padding: .4rem 1rem;
+  border-radius: 99px;
+  font-size: .95rem;
+}
+
+/* Main */
+.app{
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 1rem 1.5rem 5rem;
+}
+
+/* Views */
+.view{display:none;}
+.view.active{display:block;}
+
+/* ====== MENU VIEW ====== */
+.hero{
+  text-align: center;
+  padding: 1.5rem 1rem 1rem;
+}
+.hero-title{
+  font-size: 2.4rem;
+  font-weight: 700;
+  margin-bottom: .5rem;
+  color: var(--ink);
+}
+.hero-title em{
+  font-style: normal;
+  color: var(--primary-dark);
+}
+.hero-desc{
+  font-size: 1.05rem;
+  color: var(--ink-soft);
+  margin-bottom: 1.5rem;
+}
+
+.lekce-grid{
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+  margin-top: 2rem;
+}
+.lekce-card{
+  background: var(--surface);
+  border: 2px solid var(--line);
+  border-radius: var(--rl);
+  padding: 1.5rem 1.2rem;
+  cursor: pointer;
+  transition: all .2s;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+.lekce-card:hover{
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--primary);
+}
+.lekce-card-icon{
+  font-size: 3.5rem;
+  display: block;
+  margin-bottom: .8rem;
+  line-height: 1;
+}
+.lekce-card-title{
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-bottom: .25rem;
+  color: var(--ink);
+}
+.lekce-card-title-cs{
+  font-size: .9rem;
+  color: var(--ink-soft);
+  margin-bottom: .8rem;
+}
+.lekce-card-count{
+  display: inline-block;
+  background: var(--primary-light);
+  color: var(--primary-dark);
+  font-weight: 700;
+  font-size: .85rem;
+  padding: .3rem .8rem;
+  border-radius: 99px;
+}
+
+/* ====== LEKCE VIEW (výběr hry) ====== */
+.lekce-header{
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  color: white;
+  border-radius: var(--rl);
+  padding: 2rem 1.5rem;
+  margin-bottom: 2rem;
+  text-align: center;
+}
+.lekce-header-icon{
+  font-size: 4rem;
+  display: block;
+  margin-bottom: .5rem;
+}
+.lekce-header-title{
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: .3rem;
+}
+.lekce-header-sub{
+  font-size: 1rem;
+  opacity: .9;
+}
+
+.back-btn{
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  background: var(--surface);
+  border: 2px solid var(--line);
+  color: var(--ink);
+  font-family: var(--font);
+  font-weight: 600;
+  font-size: .95rem;
+  padding: .5rem 1rem;
+  border-radius: 99px;
+  cursor: pointer;
+  margin-bottom: 1rem;
+  transition: all .15s;
+}
+.back-btn:hover{ background: var(--primary-light); border-color: var(--primary); }
+
+.games-grid{
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1rem;
+}
+.game-card{
+  background: var(--surface);
+  border: 2px solid var(--line);
+  border-radius: var(--rl);
+  padding: 1.5rem;
+  cursor: pointer;
+  transition: all .2s;
+  text-align: center;
+}
+.game-card:hover{
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--primary);
+}
+.game-card-icon{
+  font-size: 3rem;
+  display: block;
+  margin-bottom: .6rem;
+}
+.game-card-title{
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-bottom: .3rem;
+  color: var(--ink);
+}
+.game-card-desc{
+  font-size: .9rem;
+  color: var(--ink-soft);
+  line-height: 1.4;
+}
+
+.slovicka-list{
+  background: var(--surface);
+  border: 2px solid var(--line);
+  border-radius: var(--rl);
+  padding: 1rem;
+  margin-top: 2rem;
+}
+.slovicka-list-title{
+  font-weight: 700;
+  margin-bottom: .8rem;
+  color: var(--ink);
+  font-size: 1.1rem;
+  padding: 0 .5rem;
+}
+.slovicka-row{
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: .65rem .8rem;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background .15s;
+}
+.slovicka-row:hover{ background: var(--primary-light); }
+.slovicka-row-icon{
+  font-size: 2rem;
+  flex-shrink: 0;
+  width: 50px;
+  text-align: center;
+}
+.slovicka-row-de{
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--ink);
+  flex: 1;
+}
+.slovicka-row-cs{
+  color: var(--ink-soft);
+  font-size: .95rem;
+}
+.slovicka-row-speak{
+  background: var(--primary-light);
+  color: var(--primary-dark);
+  border: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+.slovicka-row-speak:hover{ background: var(--primary); color: white; }
+.slovicka-row-speak.playing{ background: var(--primary); color: white; }
+
+/* ====== FLASHCARDS VIEW ====== */
+.progress-bar{
+  height: 8px;
+  background: var(--primary-light);
+  border-radius: 99px;
+  overflow: hidden;
+  margin-bottom: 1.5rem;
+}
+.progress-fill{
+  height: 100%;
+  background: var(--primary);
+  transition: width .3s;
+}
+
+.flashcard-frame{
+  display: flex;
+  justify-content: center;
+  margin: 2rem 0;
+}
+.flashcard{
+  background: var(--surface);
+  border: 3px solid var(--primary);
+  border-radius: var(--rl);
+  padding: 3rem 2rem;
+  width: 100%;
+  max-width: 500px;
+  text-align: center;
+  box-shadow: var(--shadow-lg);
+  cursor: pointer;
+  transition: transform .15s;
+}
+.flashcard:active{ transform: scale(.98); }
+.flashcard-icon{
+  font-size: 7rem;
+  display: block;
+  margin-bottom: 1rem;
+  line-height: 1;
+}
+.flashcard-de{
+  font-size: 2.4rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: .5rem;
+}
+.flashcard-cs{
+  font-size: 1.2rem;
+  color: var(--ink-soft);
+  font-weight: 500;
+}
+.flashcard-cs.hidden{ visibility: hidden; }
+.flashcard-hint{
+  font-size: .85rem;
+  color: var(--ink-muted);
+  margin-top: 1rem;
+}
+.flashcard-speak{
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  background: var(--primary);
+  color: white;
+  border: none;
+  font-family: var(--font);
+  font-weight: 700;
+  font-size: 1.1rem;
+  padding: .8rem 1.6rem;
+  border-radius: 99px;
+  cursor: pointer;
+  margin-top: 1.5rem;
+  transition: all .15s;
+}
+.flashcard-speak:hover{ background: var(--primary-dark); transform: scale(1.05); }
+.flashcard-speak.playing{ animation: pulse 0.6s; }
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+.flashcard-actions{
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+.action-btn{
+  flex: 1;
+  background: var(--surface);
+  border: 2px solid var(--line);
+  color: var(--ink);
+  font-family: var(--font);
+  font-weight: 700;
+  font-size: 1rem;
+  padding: .9rem;
+  border-radius: var(--r);
+  cursor: pointer;
+  transition: all .15s;
+}
+.action-btn:hover{ background: var(--primary-light); border-color: var(--primary); }
+.action-btn.next{ background: var(--primary); color: white; border-color: var(--primary); }
+.action-btn.next:hover{ background: var(--primary-dark); }
+
+/* ====== PEXESO VIEW ====== */
+.pexeso-grid{
+  display: grid;
+  gap: .6rem;
+  margin: 1.5rem auto;
+  max-width: 600px;
+}
+.pexeso-grid.size-3{ grid-template-columns: repeat(3, 1fr); }
+.pexeso-grid.size-4{ grid-template-columns: repeat(4, 1fr); }
+
+.pexeso-card{
+  aspect-ratio: 1;
+  background: var(--primary);
+  border-radius: var(--r);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 2rem;
+  color: white;
+  font-weight: 700;
+  border: none;
+  font-family: var(--font);
+  transition: all .25s;
+  position: relative;
+  user-select: none;
+}
+.pexeso-card:hover:not(.flipped):not(.matched){
+  transform: scale(1.05);
+  box-shadow: var(--shadow-lg);
+}
+.pexeso-card.flipped{
+  background: var(--primary-light);
+  color: var(--ink);
+  font-size: 2.2rem;
+  text-align: center;
+  padding: .3rem;
+  word-break: break-word;
+}
+.pexeso-card.flipped .pexeso-text{
+  font-size: .85rem;
+  line-height: 1.1;
+}
+.pexeso-card.matched{
+  background: var(--ok);
+  color: white;
+  cursor: default;
+  opacity: .5;
+}
+.pexeso-info{
+  background: var(--surface);
+  border: 2px solid var(--line);
+  border-radius: var(--rl);
+  padding: 1rem 1.5rem;
+  display: flex;
+  justify-content: space-around;
+  text-align: center;
+  margin-bottom: 1rem;
+}
+.pexeso-stat-num{
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--primary-dark);
+  display: block;
+}
+.pexeso-stat-lbl{
+  font-size: .8rem;
+  color: var(--ink-soft);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+}
+
+/* ====== PŘIŘAZOVAČKA VIEW ====== */
+.priraz-question{
+  text-align: center;
+  background: var(--surface);
+  border: 2px solid var(--primary);
+  border-radius: var(--rl);
+  padding: 2rem 1.5rem;
+  margin-bottom: 1.5rem;
+}
+.priraz-question-label{
+  font-size: .85rem;
+  color: var(--ink-muted);
+  margin-bottom: .8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+.priraz-listen-btn{
+  background: var(--primary);
+  color: white;
+  border: none;
+  font-family: var(--font);
+  font-weight: 700;
+  font-size: 1.3rem;
+  padding: 1.2rem 2rem;
+  border-radius: 99px;
+  cursor: pointer;
+  margin: .5rem 0;
+  transition: all .15s;
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+}
+.priraz-listen-btn:hover{ background: var(--primary-dark); transform: scale(1.03); }
+.priraz-listen-btn.playing{ animation: pulse 0.6s; }
+
+.priraz-options{
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+@media(min-width:600px){ .priraz-options{grid-template-columns: repeat(4, 1fr);} }
+
+.priraz-option{
+  background: var(--surface);
+  border: 3px solid var(--line);
+  border-radius: var(--rl);
+  padding: 1.5rem .5rem;
+  cursor: pointer;
+  text-align: center;
+  font-size: 4rem;
+  line-height: 1;
+  transition: all .15s;
+  font-family: var(--font);
+}
+.priraz-option:hover:not(:disabled){
+  border-color: var(--primary);
+  transform: scale(1.05);
+  background: var(--primary-light);
+}
+.priraz-option.correct{
+  background: #d1fae5;
+  border-color: var(--ok);
+  animation: pulse 0.5s;
+}
+.priraz-option.wrong{
+  background: #fee2e2;
+  border-color: var(--err);
+  animation: shake 0.4s;
+}
+.priraz-option:disabled{ cursor: default; }
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-8px); }
+  75% { transform: translateX(8px); }
+}
+
+/* ====== HOTOVO VIEW ====== */
+.done-wrap{
+  text-align: center;
+  padding: 3rem 1rem;
+}
+.done-icon{
+  font-size: 5rem;
+  margin-bottom: 1rem;
+}
+.done-title{
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: .5rem;
+  color: var(--primary-dark);
+}
+.done-desc{
+  font-size: 1.1rem;
+  color: var(--ink-soft);
+  margin-bottom: 2rem;
+}
+.done-stats{
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+.done-stat{
+  text-align: center;
+}
+.done-stat-num{
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--primary-dark);
+  display: block;
+}
+.done-stat-lbl{
+  font-size: .85rem;
+  color: var(--ink-soft);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+.done-actions{
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.btn-primary, .btn-secondary{
+  font-family: var(--font);
+  font-weight: 700;
+  font-size: 1rem;
+  padding: .9rem 1.8rem;
+  border-radius: 99px;
+  cursor: pointer;
+  border: 2px solid;
+  transition: all .15s;
+}
+.btn-primary{
+  background: var(--primary);
+  color: white;
+  border-color: var(--primary);
+}
+.btn-primary:hover{ background: var(--primary-dark); border-color: var(--primary-dark); }
+.btn-secondary{
+  background: var(--surface);
+  color: var(--ink);
+  border-color: var(--line);
+}
+.btn-secondary:hover{ background: var(--primary-light); border-color: var(--primary); }
+
+/* Audio not supported warning */
+.audio-warning{
+  background: #fee2e2;
+  border: 2px solid #fca5a5;
+  border-radius: var(--r);
+  padding: .8rem 1rem;
+  margin-bottom: 1rem;
+  color: #991b1b;
+  font-size: .9rem;
+  text-align: center;
+  display: none;
+}
+
+/* Mobile */
+@media (max-width: 600px){
+  html{font-size:16px;}
+  .app{ padding: 1rem; }
+  .hero-title{ font-size: 1.8rem; }
+  .lekce-card-icon{ font-size: 3rem; }
+  .lekce-header-icon{ font-size: 3rem; }
+  .lekce-header-title{ font-size: 1.6rem; }
+  .flashcard{ padding: 2rem 1rem; }
+  .flashcard-icon{ font-size: 5rem; }
+  .flashcard-de{ font-size: 1.8rem; }
+  .pexeso-card{ font-size: 1.5rem; }
+  .pexeso-card.flipped{ font-size: 1.7rem; }
+  .priraz-option{ font-size: 3rem; padding: 1rem .3rem; }
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <a href="index.html" class="brand-mark">
+      <img class="brand-logo" src="logo.png" alt="" onerror="this.style.display='none'">
+      <div class="brand-text">
+        <span class="brand-name">Lingua · Deutsch</span>
+        <span class="brand-sub">1. stupeň</span>
+      </div>
+    </a>
+    <div class="topbar-spacer"></div>
+    <div class="topbar-class">🌱 1. třída</div>
+  </div>
+</div>
+
+<main class="app">
+
+  <!-- ═══ MENU: výběr lekce ═══ -->
+  <div class="view active" id="view-menu">
+    <div class="hero">
+      <h1 class="hero-title">Naučím se <em>německy</em></h1>
+      <p class="hero-desc">Vyber si téma a budeme se učit nová slovíčka</p>
+    </div>
+
+    <div class="audio-warning" id="audio-warning">
+      ⚠️ Tvůj prohlížeč neumí přehrávat zvuk. Zkus jiný prohlížeč (Chrome, Edge, Safari).
+    </div>
+
+    <div class="lekce-grid" id="lekce-grid"></div>
+  </div>
+
+  <!-- ═══ LEKCE: výběr hry ═══ -->
+  <div class="view" id="view-lekce">
+    <button class="back-btn" onclick="goView('menu')">← Zpět na lekce</button>
+
+    <div class="lekce-header">
+      <span class="lekce-header-icon" id="lekce-icon">📚</span>
+      <h1 class="lekce-header-title" id="lekce-title">—</h1>
+      <p class="lekce-header-sub"><span id="lekce-cs">—</span> · <span id="lekce-count">0</span> slov</p>
+    </div>
+
+    <div class="games-grid">
+      <div class="game-card" onclick="startFlashcards()">
+        <span class="game-card-icon">🎴</span>
+        <div class="game-card-title">Kartičky</div>
+        <div class="game-card-desc">Slovo, obrázek a poslech</div>
+      </div>
+      <div class="game-card" onclick="startPexeso()">
+        <span class="game-card-icon">🧩</span>
+        <div class="game-card-title">Pexeso</div>
+        <div class="game-card-desc">Najdi dvojici slovo + obrázek</div>
+      </div>
+      <div class="game-card" onclick="startPriraz()">
+        <span class="game-card-icon">👂</span>
+        <div class="game-card-title">Poslouchej</div>
+        <div class="game-card-desc">Uslyšíš slovo, klikni na obrázek</div>
+      </div>
+    </div>
+
+    <div class="slovicka-list">
+      <div class="slovicka-list-title">📋 Všechna slovíčka:</div>
+      <div id="slovicka-rows"></div>
+    </div>
+  </div>
+
+  <!-- ═══ FLASHCARDS ═══ -->
+  <div class="view" id="view-flashcards">
+    <button class="back-btn" onclick="goView('lekce')">← Konec hry</button>
+    <div class="progress-bar"><div class="progress-fill" id="fc-fill" style="width:0%"></div></div>
+    <div class="flashcard-frame">
+      <div class="flashcard" id="flashcard">
+        <span class="flashcard-icon" id="fc-icon">📚</span>
+        <div class="flashcard-de" id="fc-de">—</div>
+        <div class="flashcard-cs hidden" id="fc-cs">—</div>
+        <button class="flashcard-speak" id="fc-speak" onclick="event.stopPropagation(); speakCurrent();">
+          🔊 Poslechnout
+        </button>
+        <div class="flashcard-hint" id="fc-hint">Klikni na kartu pro překlad</div>
+      </div>
+    </div>
+    <div class="flashcard-actions">
+      <button class="action-btn" onclick="fcPrev()">← Předchozí</button>
+      <button class="action-btn next" onclick="fcNext()">Další →</button>
+    </div>
+  </div>
+
+  <!-- ═══ PEXESO ═══ -->
+  <div class="view" id="view-pexeso">
+    <button class="back-btn" onclick="goView('lekce')">← Konec hry</button>
+    <div class="pexeso-info">
+      <div>
+        <span class="pexeso-stat-num" id="px-pairs">0/0</span>
+        <span class="pexeso-stat-lbl">Dvojic</span>
+      </div>
+      <div>
+        <span class="pexeso-stat-num" id="px-tries">0</span>
+        <span class="pexeso-stat-lbl">Pokusy</span>
+      </div>
+    </div>
+    <div class="pexeso-grid" id="pexeso-grid"></div>
+  </div>
+
+  <!-- ═══ PŘIŘAZOVAČKA ═══ -->
+  <div class="view" id="view-priraz">
+    <button class="back-btn" onclick="goView('lekce')">← Konec hry</button>
+    <div class="progress-bar"><div class="progress-fill" id="pr-fill" style="width:0%"></div></div>
+
+    <div class="priraz-question">
+      <div class="priraz-question-label">Klikni a poslouchej</div>
+      <button class="priraz-listen-btn" id="pr-listen" onclick="prListen()">
+        🔊 Poslechnout slovo
+      </button>
+    </div>
+
+    <p style="text-align:center; color: var(--ink-soft); margin-bottom: 1rem; font-weight:600">
+      Klikni na správný obrázek:
+    </p>
+    <div class="priraz-options" id="pr-options"></div>
+  </div>
+
+  <!-- ═══ HOTOVO ═══ -->
+  <div class="view" id="view-done">
+    <div class="done-wrap">
+      <div class="done-icon" id="done-icon">🎉</div>
+      <h2 class="done-title" id="done-title">Výborně!</h2>
+      <p class="done-desc" id="done-desc">—</p>
+      <div class="done-stats" id="done-stats"></div>
+      <div class="done-actions">
+        <button class="btn-primary" onclick="goView('lekce')">Hrát znovu</button>
+        <button class="btn-secondary" onclick="goView('menu')">Zpět na lekce</button>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<script src="data-1trida.js"></script>
+<script>
+
+/* ═══════════════════════════════════════════════════════
+   AUDIO — Web Speech API
+═══════════════════════════════════════════════════════ */
+const supportsSpeech = 'speechSynthesis' in window;
+let germanVoice = null;
+
+function initSpeech(){
+  if(!supportsSpeech){
+    document.getElementById('audio-warning').style.display = 'block';
+    return;
+  }
+  // Načíst hlasy (asynchronně)
+  function loadVoices(){
+    const voices = speechSynthesis.getVoices();
+    const deVoices = voices.filter(v => v.lang.startsWith('de'));
+    if(deVoices.length > 0){
+      // Preferujeme rodilou ženskou (často Anna/Petra/Hedda)
+      germanVoice = deVoices.find(v => v.localService) || deVoices[0];
+    }
+  }
+  loadVoices();
+  if (speechSynthesis.onvoiceschanged !== undefined) {
+    speechSynthesis.onvoiceschanged = loadVoices;
+  }
+}
+initSpeech();
+
+function speakDe(text, btn){
+  if(!supportsSpeech) return;
+  // Zastav předchozí
+  speechSynthesis.cancel();
+  const utt = new SpeechSynthesisUtterance(text);
+  utt.lang = 'de-DE';
+  utt.rate = 0.9;  // o trochu pomaleji pro děti
+  utt.pitch = 1.05;
+  if(germanVoice) utt.voice = germanVoice;
+  if(btn){
+    btn.classList.add('playing');
+    utt.onend = () => btn.classList.remove('playing');
+    utt.onerror = () => btn.classList.remove('playing');
+  }
+  speechSynthesis.speak(utt);
+}
+
+/* ═══════════════════════════════════════════════════════
+   ROUTING
+═══════════════════════════════════════════════════════ */
+let currentLekce = null;
+let session = null;
+
+function $(id){ return document.getElementById(id); }
+function goView(id){
+  // Zastavit audio
+  if(supportsSpeech) speechSynthesis.cancel();
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  $('view-' + id).classList.add('active');
+  window.scrollTo({top:0});
+}
+
+function shuffle(a){
+  const b = a.slice();
+  for(let i = b.length-1; i > 0; i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [b[i], b[j]] = [b[j], b[i]];
+  }
+  return b;
+}
+
+/* ═══════════════════════════════════════════════════════
+   MENU — výběr lekce
+═══════════════════════════════════════════════════════ */
+function renderMenu(){
+  const grid = $('lekce-grid');
+  grid.innerHTML = '';
+  LEKCE.forEach(l => {
+    const card = document.createElement('div');
+    card.className = 'lekce-card';
+    card.onclick = () => openLekce(l.id);
+    card.innerHTML = `
+      <span class="lekce-card-icon">${l.icon}</span>
+      <div class="lekce-card-title">${l.title}</div>
+      <div class="lekce-card-title-cs">${l.titleCs}</div>
+      <div class="lekce-card-count">${l.items.length} slov</div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+function openLekce(id){
+  currentLekce = LEKCE.find(l => l.id === id);
+  if(!currentLekce) return;
+  $('lekce-icon').textContent = currentLekce.icon;
+  $('lekce-title').textContent = currentLekce.title;
+  $('lekce-cs').textContent = currentLekce.titleCs;
+  $('lekce-count').textContent = currentLekce.items.length;
+
+  // Vyrenderuj seznam slovíček
+  const rows = $('slovicka-rows');
+  rows.innerHTML = '';
+  currentLekce.items.forEach(item => {
+    const row = document.createElement('div');
+    row.className = 'slovicka-row';
+    row.innerHTML = `
+      <span class="slovicka-row-icon">${item.icon}</span>
+      <span class="slovicka-row-de">${item.de}</span>
+      <span class="slovicka-row-cs">${item.cs}</span>
+      <button class="slovicka-row-speak" title="Poslechnout">🔊</button>
+    `;
+    const btn = row.querySelector('.slovicka-row-speak');
+    const speak = (e) => {
+      if(e) e.stopPropagation();
+      speakDe(item.de, btn);
+    };
+    btn.onclick = speak;
+    row.onclick = speak;
+    rows.appendChild(row);
+  });
+
+  goView('lekce');
+}
+
+/* ═══════════════════════════════════════════════════════
+   FLASHCARDS
+═══════════════════════════════════════════════════════ */
+function startFlashcards(){
+  if(!currentLekce) return;
+  session = {idx: 0, items: shuffle(currentLekce.items), revealed: false};
+  goView('flashcards');
+  renderFlashcard();
+  // Auto-přečíst první slovo
+  setTimeout(() => speakCurrent(), 300);
+}
+
+function renderFlashcard(){
+  const item = session.items[session.idx];
+  $('fc-icon').textContent = item.icon;
+  $('fc-de').textContent = item.de;
+  $('fc-cs').textContent = item.cs;
+  $('fc-cs').classList.add('hidden');
+  $('fc-hint').textContent = 'Klikni na kartu pro překlad';
+  session.revealed = false;
+  $('fc-fill').style.width = ((session.idx) / session.items.length * 100) + '%';
+}
+
+$('flashcard').addEventListener('click', () => {
+  if(!session) return;
+  if(!session.revealed){
+    $('fc-cs').classList.remove('hidden');
+    $('fc-hint').textContent = '';
+    session.revealed = true;
+  } else {
+    fcNext();
+  }
+});
+
+function fcNext(){
+  if(!session) return;
+  session.idx++;
+  if(session.idx >= session.items.length){
+    finishGame('Skvělá práce!', 'Prošla jsi všechna slovíčka.', [
+      {num: session.items.length, lbl: 'Slov'}
+    ]);
+  } else {
+    renderFlashcard();
+    setTimeout(() => speakCurrent(), 200);
+  }
+}
+
+function fcPrev(){
+  if(!session) return;
+  if(session.idx > 0){
+    session.idx--;
+    renderFlashcard();
+    setTimeout(() => speakCurrent(), 200);
+  }
+}
+
+function speakCurrent(){
+  if(!session) return;
+  const item = session.items[session.idx];
+  speakDe(item.de, $('fc-speak'));
+}
+
+/* ═══════════════════════════════════════════════════════
+   PEXESO
+═══════════════════════════════════════════════════════ */
+function startPexeso(){
+  if(!currentLekce) return;
+  // Pro pexeso vybereme 6-8 slov (12-16 karet)
+  const N = Math.min(8, currentLekce.items.length);
+  const selected = shuffle(currentLekce.items).slice(0, N);
+
+  // Vytvoříme dvojice: jedna karta = ikona, druhá = slovo
+  const cards = [];
+  selected.forEach((item, i) => {
+    cards.push({type: 'icon', pairId: i, content: item.icon, item: item});
+    cards.push({type: 'word', pairId: i, content: item.de, item: item});
+  });
+  const shuffled = shuffle(cards);
+
+  session = {
+    cards: shuffled,
+    flipped: [],
+    matched: 0,
+    tries: 0,
+    total: N,
+    locked: false
+  };
+
+  $('px-pairs').textContent = '0/' + N;
+  $('px-tries').textContent = '0';
+
+  const grid = $('pexeso-grid');
+  grid.innerHTML = '';
+  // Velikost gridu
+  const totalCards = shuffled.length;
+  if(totalCards <= 12) grid.className = 'pexeso-grid size-3';
+  else grid.className = 'pexeso-grid size-4';
+
+  shuffled.forEach((card, idx) => {
+    const btn = document.createElement('button');
+    btn.className = 'pexeso-card';
+    btn.dataset.idx = idx;
+    btn.textContent = '?';
+    btn.onclick = () => pxClick(idx);
+    grid.appendChild(btn);
+  });
+
+  goView('pexeso');
+}
+
+function pxClick(idx){
+  if(session.locked) return;
+  const cardEl = document.querySelector(`.pexeso-card[data-idx="${idx}"]`);
+  if(cardEl.classList.contains('flipped') || cardEl.classList.contains('matched')) return;
+
+  const card = session.cards[idx];
+
+  // Otoč
+  cardEl.classList.add('flipped');
+  if(card.type === 'icon'){
+    cardEl.textContent = card.content;
+  } else {
+    // Slovo - menší písmo
+    cardEl.innerHTML = `<span class="pexeso-text">${card.content}</span>`;
+  }
+
+  // Audio při otočení
+  speakDe(card.item.de);
+
+  session.flipped.push({idx, card, el: cardEl});
+
+  if(session.flipped.length === 2){
+    session.tries++;
+    $('px-tries').textContent = session.tries;
+    session.locked = true;
+
+    const [a, b] = session.flipped;
+    if(a.card.pairId === b.card.pairId){
+      // Match!
+      setTimeout(() => {
+        a.el.classList.add('matched');
+        b.el.classList.add('matched');
+        session.matched++;
+        $('px-pairs').textContent = session.matched + '/' + session.total;
+        session.flipped = [];
+        session.locked = false;
+
+        if(session.matched === session.total){
+          setTimeout(() => {
+            const stars = session.tries <= session.total + 2 ? '⭐⭐⭐' :
+                          session.tries <= session.total + 5 ? '⭐⭐' : '⭐';
+            finishGame('Hotovo! ' + stars,
+              `Našla jsi ${session.total} dvojic za ${session.tries} pokusů.`,
+              [
+                {num: session.total, lbl: 'Dvojic'},
+                {num: session.tries, lbl: 'Pokusů'}
+              ]);
+          }, 600);
+        }
+      }, 700);
+    } else {
+      // No match
+      setTimeout(() => {
+        a.el.classList.remove('flipped');
+        b.el.classList.remove('flipped');
+        a.el.textContent = '?';
+        b.el.textContent = '?';
+        session.flipped = [];
+        session.locked = false;
+      }, 1200);
+    }
+  }
+}
+
+/* ═══════════════════════════════════════════════════════
+   PŘIŘAZOVAČKA — uslyšíš slovo, klikni na obrázek
+═══════════════════════════════════════════════════════ */
+function startPriraz(){
+  if(!currentLekce) return;
+  // Vybereme 8 slov pro kolo, vždy 4 možnosti
+  const N = Math.min(8, currentLekce.items.length);
+  const queue = shuffle(currentLekce.items).slice(0, N);
+  session = {
+    queue: queue,
+    idx: 0,
+    correct: 0,
+    locked: false
+  };
+  goView('priraz');
+  renderPriraz();
+  setTimeout(() => prListen(), 400);
+}
+
+function renderPriraz(){
+  if(session.idx >= session.queue.length){
+    finishGame(
+      'Výborně! 🎉',
+      `Správně ${session.correct} z ${session.queue.length}.`,
+      [
+        {num: session.correct, lbl: 'Správně'},
+        {num: session.queue.length, lbl: 'Z celkem'}
+      ]
+    );
+    return;
+  }
+
+  $('pr-fill').style.width = ((session.idx) / session.queue.length * 100) + '%';
+
+  const correct = session.queue[session.idx];
+  // Vyber 3 distraktory
+  const others = currentLekce.items.filter(i => i.de !== correct.de);
+  const distractors = shuffle(others).slice(0, 3);
+  const allOptions = shuffle([correct, ...distractors]);
+
+  const opts = $('pr-options');
+  opts.innerHTML = '';
+  allOptions.forEach(opt => {
+    const btn = document.createElement('button');
+    btn.className = 'priraz-option';
+    btn.textContent = opt.icon;
+    btn.title = opt.cs;
+    btn.onclick = () => prAnswer(opt, correct, btn);
+    opts.appendChild(btn);
+  });
+  session.locked = false;
+}
+
+function prListen(){
+  const item = session.queue[session.idx];
+  speakDe(item.de, $('pr-listen'));
+}
+
+function prAnswer(picked, correct, btn){
+  if(session.locked) return;
+  session.locked = true;
+
+  if(picked.de === correct.de){
+    btn.classList.add('correct');
+    session.correct++;
+    setTimeout(() => {
+      session.idx++;
+      renderPriraz();
+      setTimeout(() => prListen(), 300);
+    }, 800);
+  } else {
+    btn.classList.add('wrong');
+    // Najdi správnou a zvýrazni
+    document.querySelectorAll('.priraz-option').forEach(b => {
+      if(b.textContent === correct.icon) b.classList.add('correct');
+    });
+    setTimeout(() => {
+      session.idx++;
+      renderPriraz();
+      setTimeout(() => prListen(), 300);
+    }, 1500);
+  }
+}
+
+/* ═══════════════════════════════════════════════════════
+   HOTOVO
+═══════════════════════════════════════════════════════ */
+function finishGame(title, desc, stats){
+  $('done-title').textContent = title;
+  $('done-desc').textContent = desc;
+  const ds = $('done-stats');
+  ds.innerHTML = '';
+  stats.forEach(s => {
+    const d = document.createElement('div');
+    d.className = 'done-stat';
+    d.innerHTML = `<span class="done-stat-num">${s.num}</span><span class="done-stat-lbl">${s.lbl}</span>`;
+    ds.appendChild(d);
+  });
+  goView('done');
+}
+
+/* ═══════════════════════════════════════════════════════
+   INIT
+═══════════════════════════════════════════════════════ */
+renderMenu();
+
+</script>
+</body>
+</html>
